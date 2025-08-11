@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charlie and the Chocolate Factory Grammar Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdfd96; /* Light yellow, like chocolate wrapper */
+            color: #333;
+            margin: 20px;
+            padding: 20px;
+        }
+        h1 {
+            color: #6a1b9a; /* Purple like Wonka's theme */
+            text-align: center;
+        }
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin: 5px 0;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            background-color: #6a1b9a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto 0;
+        }
+        button:hover {
+            background-color: #4a148c;
+        }
+        #result {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #d32f2f; /* Red for feedback */
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>Charlie and the Chocolate Factory Grammar Quiz</h1>
+        <p>Read the sentences from the story and identify the grammar error(s). This quiz is for Primary 5 students!</p>
+        
+        <form id="quizForm">
+            <div class="question">
+                <p><strong>Question 1:</strong> Charlie Bucket live in a small house with his family.</p>
+                <p>What is the error?</p>
+                <label><input type="radio" name="q1" value="a"> A) Charlie -> charlie</label>
+                <label><input type="radio" name="q1" value="b"> B) live -> lives</label>
+                <label><input type="radio" name="q1" value="c"> C) in -> on</label>
+                <label><input type="radio" name="q1" value="d"> D) No error</label>
+            </div>
+            
+            <div class="question">
+                <p><strong>Question 2:</strong> He loves chocolate but they is too poor to buy it often.</p>
+                <p>What is the error?</p>
+                <label><input type="radio" name="q2" value="a"> A) loves -> love</label>
+                <label><input type="radio" name="q2" value="b"> B) but -> and</label>
+                <label><input type="radio" name="q2" value="c"> C) is -> are</label>
+                <label><input type="radio" name="q2" value="d"> D) No error</label>
+            </div>
+            
+            <div class="question">
+                <p><strong>Question 3:</strong> one day, he find a golden ticket.</p>
+                <p>What is the error?</p>
+                <label><input type="radio" name="q3" value="a"> A) one -> One</label>
+                <label><input type="radio" name="q3" value="b"> B) find -> finds</label>
+                <label><input type="radio" name="q3" value="c"> C) Both A and B</label>
+                <label><input type="radio" name="q3" value="d"> D) No error</label>
+            </div>
+            
+            <button type="button" onclick="calculateScore()">Submit Quiz</button>
+        </form>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function calculateScore() {
+            let score = 0;
+            
+            // Question 1 correct answer: b (subject-verb agreement)
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            if (q1 && q1.value === 'b') score++;
+            
+            // Question 2 correct answer: c (subject-verb agreement)
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            if (q2 && q2.value === 'c') score++;
+            
+            // Question 3 correct answer: c (capitalization and subject-verb agreement)
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            if (q3 && q3.value === 'c') score++;
+            
+            const result = document.getElementById('result');
+            result.innerHTML = `Your score: ${score} out of 3`;
+            
+            if (score === 3) {
+                result.style.color = 'green';
+                result.innerHTML += '<br>Great job! You\'re a grammar whiz like Willy Wonka!';
+            } else if (score >= 1) {
+                result.style.color = 'orange';
+                result.innerHTML += '<br>Good effort! Keep practicing.';
+            } else {
+                result.style.color = 'red';
+                result.innerHTML += '<br>Oops! Try again.';
+            }
+        }
+    </script>
+</body>
+</html>
